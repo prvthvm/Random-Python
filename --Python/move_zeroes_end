@@ -1,0 +1,16 @@
+my_list =  [0, 0, 10, 20]
+
+
+def zero_end(nums):
+
+  right  = 0
+
+  for num in range(len(nums)):
+    if nums[num] != 0:
+      nums[num], nums[right] = nums[right], nums[num]
+      right += 1
+
+
+  print(nums)
+
+zero_end(my_list)
