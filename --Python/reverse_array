@@ -1,0 +1,27 @@
+# Reverse the elements of a list/array without using reverse() or reversed()
+
+my_list = [10,20,30,40,50]
+
+
+def reverse(nums):
+  length = len(nums)
+  left = 0
+  right = length-1
+
+  for num in range(length//2):
+    nums[left],nums[right] = nums[right],nums[left]
+    left += 1
+    right -= 1
+
+  print(nums)
+  
+
+reverse(my_list)
+
+
+
+
+
+
+
+
