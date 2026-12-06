@@ -1,0 +1,21 @@
+my_list = [3,-1,2]
+
+def run_sum(list):
+
+  result = [0]
+  final = 0
+  for num in range(len(list)):
+    result.append(result[-1]+list[num])
+
+  for num in list:
+    final += num
+
+  result.pop(0)
+  print(result)
+  print(final)
+
+
+
+
+
+run_sum(my_list)
