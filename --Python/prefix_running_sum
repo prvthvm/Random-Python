@@ -1,23 +1,29 @@
-#Prints running sum of pre-fix elements in any array in a separate array.
+nums = [2, 1, 5, 1, 3]     # Array elements
 
-my_list = [3,-1,2]
+window = 9   # Size on window
 
-def run_sum(list):
+def window_sum(list,k):
 
-  result = [0]
-  final = 0
-  for num in range(len(list)):
-    result.append(result[-1]+list[num])
+  sumofwindow = 0
+  max_sum = float('-inf')
 
-  for num in list:
-    final += num
+  if k > len(list): print("Window size is too high!")
 
-  result.pop(0)
-  print(result)
-  print(final)
+  else:
+    for i in range(k):
+      sumofwindow += list[i]
+      
+    if sumofwindow > max_sum:
+        max_sum = sumofwindow
+      
+    for j in range(len(list)-k): #len:5 k:3  0 1 
+      sumofwindow = (sumofwindow - list[j]) + list[k+j]
+      
+      if sumofwindow > max_sum:
+        max_sum = sumofwindow
+
+    
+    print("Max sum of subarray: ",max_sum)
 
 
-
-
-
-run_sum(my_list)
+window_sum(nums,window)
