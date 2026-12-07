@@ -1,0 +1,35 @@
+nums = [2, 1, 5, 1, 2]     # Array elements
+
+window = 3    # Size on window
+
+
+def window_sum(nums,k):
+
+  sumofwindow = 0
+  max_sum = float("-inf")
+
+
+
+  if k <= len(nums):
+
+    for i in range(k):
+      sumofwindow += nums[i]
+        
+    if sumofwindow > max_sum:
+          max_sum = sumofwindow
+  
+       #len:5 k:3  0 1  
+    for j in range(len(nums)-k): 
+        sumofwindow = (sumofwindow - nums[j]) + nums[k+j]
+        if sumofwindow > max_sum:
+          max_sum = sumofwindow
+
+
+    max_avg = max_sum/k
+    
+    return(f"Max avg of subarray: {max_avg:.2f}")
+    
+  else: return("Window size is too high!")
+
+
+print(window_sum(nums,window))
