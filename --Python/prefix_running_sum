@@ -1,6 +1,6 @@
 nums = [2, 1, 5, 1, 3]     # Array elements
 
-window = 9   # Size on window
+window = 3   # Size on window
 
 def window_sum(list,k):
 
