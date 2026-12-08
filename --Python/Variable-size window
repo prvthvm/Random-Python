@@ -1,0 +1,28 @@
+# Longest Subarray with Sum at Most K (Variable-Size Sliding Window)
+#  (You have budget (k) and try to get as many items(n) within that budget as you can! )
+
+
+items = [1, 2, 3]     
+total_budget = 8
+
+def budget(list,budget):
+
+  now_sum = 0
+  max_len = 0
+
+  left = 0
+
+  for right in range(len(list)):
+
+    now_sum += list[right]
+    
+    while now_sum > budget:
+      now_sum -= list[left]
+      left += 1
+    
+    max_len = max(max_len, right - left + 1)
+
+  return max_len
+
+
+print("Max length of subarray:",budget(items,total_budget))
