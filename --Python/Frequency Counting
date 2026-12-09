@@ -1,0 +1,11 @@
+# Frequency Counting with HashMap
+
+nums = [1,1,5,6,6,2,2,2,0]
+
+freq = {}
+
+for i in nums:
+  freq[i] = freq.get(i,0)+1
+
+
+print(freq)
