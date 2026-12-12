@@ -1,0 +1,30 @@
+# Kadane's Algorithm {brute force- nested loops approach}
+nums = [5, -3, 4, 1, 2]     
+
+
+def kadane(list):
+
+  currentsum = 0
+  maxsum = float('-inf')
+  
+  for i in range(len(list)):       # 0 1 2 3 4
+    currentsum = 0
+    for j in range(i,len(list)):   #  0 1 2 3 4
+        currentsum += list[j]
+
+        if currentsum > maxsum: 
+          maxsum = currentsum
+
+      
+    
+
+  print('Sum of the Max Subarray:',maxsum)
+      
+    
+
+
+
+
+
+
+kadane(nums)
