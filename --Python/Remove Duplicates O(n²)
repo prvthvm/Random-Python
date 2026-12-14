@@ -1,0 +1,15 @@
+# Target Elements
+nums = [10,10,10,20,20,20,30,30,40] 
+
+
+def NoDuplicate(list):
+  i = 0
+  while i < len(list) - 1:
+    if list[i] == list[i + 1]:
+      list.pop(i)    
+    else:
+      i += 1
+
+  print(list)
+
+NoDuplicate(nums)
