@@ -8,4 +8,6 @@ for i in nums:
   freq[i] = freq.get(i,0)+1
 
 
-print(freq)
+# Prints frequency of key if present, else 0
+
+print(freq.get(key,0))
