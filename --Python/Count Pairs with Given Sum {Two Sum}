@@ -1,0 +1,18 @@
+# Count pairs whose sum equals Target (k)
+
+arr = [2, 2, 3, 3, 5, 5]
+
+target = 5
+
+freq = {}
+count = 0
+
+for j in range(0,len(arr)):
+    tc = target - arr[j]
+    if tc in freq:
+        count += freq[tc]
+
+    freq[arr[j]] = freq.get(arr[j],0) + 1
+
+
+print(count)
