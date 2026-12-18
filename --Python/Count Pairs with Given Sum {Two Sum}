@@ -1,4 +1,4 @@
-# Count pairs whose sum equals Target (k)
+# Count pairs whose sum equals Target (k)  {Optimized}
 
 arr = [2, 2, 3, 3, 5, 5]
 
@@ -16,3 +16,34 @@ for j in range(0,len(arr)):
 
 
 print(count)
+
+
+
+
+
+{BRUTEFORCE} -
+
+arr = [2, 2, 3, 3, 5, 5]
+#      0 1 2 3 4 5
+target = 5
+
+count = 0
+
+for i in range(len(arr)):
+  for j in range(i,len(arr)):
+    if arr[i] + arr[j] == target:
+
+      count += 1
+      
+print("count =",count)  
+
+
+
+
+
+
+
+
+
+
+
