@@ -1,0 +1,30 @@
+# Count pairs with equal digit sum at a distance 'd'
+
+arr = [12,21,30,3]
+distance = d = 2
+
+def cdig(num): 
+  
+    sum = 0
+    for i in range(len(str(num))): 
+        digit = num%10
+        sum += digit        
+        num //= 10                
+    return sum
+
+
+def diff_pair(arr,d):
+        hash = {}
+        count = 0
+        
+        for j in range(len(arr)): #    0 1 2 3
+            i = j - d   # -2 -1 0 1
+            
+            if i >= 0:
+                hash[cdig(arr[i])] = hash.get(cdig(arr[i]),0) + 1
+
+            count += hash.get(cdig(arr[j]), 0)
+            
+        return count
+
+print(diff_pair(arr,d))
