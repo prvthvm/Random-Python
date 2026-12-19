@@ -1,0 +1,22 @@
+# Count no. of pairs whose difference is 'k'
+
+arr = [5,5,3,3,4,4]
+k = 0
+
+def maxocc(arr,k):
+    
+    hash = {}
+
+    count = 0
+
+    for i in range(len(arr)):
+        wanted = arr[i] + k
+        
+        if wanted in hash:
+            count += hash[wanted]
+        hash[arr[i]] = hash.get(arr[i],0) + 1
+        
+    return count
+
+
+print(maxocc(arr,k))
