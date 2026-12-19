@@ -1,0 +1,32 @@
+# Check pairs where sum of digits is equal for both
+
+arr = [12,21,30,3]
+
+
+def cdig(num): 
+    
+    sum = 0
+    for i in range(len(str(num))): 
+        digit = num%10
+        sum += digit        
+        num //= 10                
+    return sum
+
+
+
+def diff_pair(arr):
+    
+    hash = {}
+    count = 0
+
+    for i in range(len(arr)):
+        if cdig(arr[i]) in hash:
+            count += hash[cdig(arr[i])]
+
+        hash[cdig(arr[i])] = hash.get(cdig(arr[i]),0) + 1
+          
+    return count
+
+
+
+print(diff_pair(arr))
