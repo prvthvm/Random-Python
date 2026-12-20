@@ -1,0 +1,28 @@
+# Converts 12-hour time to 24-hour time
+
+def timeConversion(s):
+    
+    oldtime = s.split(":")
+    
+    if "AM" in oldtime[-1]:
+        if int(oldtime[0]) == 12:
+            oldtime[0] = "00"  
+        
+        oldtime[-1] = oldtime[-1][:2]
+        
+        return (":".join(oldtime))
+        
+    
+    elif "PM" in oldtime[-1]:
+        oldtime[0] = int(oldtime[0])
+        
+        if oldtime[0] < 12:
+            oldtime[0] = str(oldtime[0] + 12)
+    
+        oldtime[0] = str(oldtime[0])      
+        oldtime[-1] = oldtime[-1][:2]
+        
+        return (":".join(oldtime))
+
+print(timeConversion("12:00:54AM"))
+        
